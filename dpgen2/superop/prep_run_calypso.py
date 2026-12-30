@@ -47,6 +47,9 @@ from dpgen2.utils.step_config import (
     init_executor,
 )
 from dpgen2.utils.step_config import normalize as normalize_step_dict
+from dpgen2.utils.step_config import (
+    without_slice_options,
+)
 
 
 class PrepRunCaly(Steps):
@@ -163,6 +166,7 @@ def _prep_run_caly(
     prep_executor = init_executor(prep_config.pop("executor"))
     run_executor = init_executor(run_config.pop("executor"))
     template_slice_config = run_config.pop("template_slice_config", {})
+    prep_config.pop("template_slice_config", None)
 
     # prep caly input files
     prep_caly_input = Step(
@@ -178,7 +182,7 @@ def _prep_run_caly(
         artifacts={},
         key=step_keys["prep-caly-input"],
         executor=prep_executor,
-        **prep_config,
+        **without_slice_options(prep_config),
     )
     prep_run_caly_steps.add(prep_caly_input)
 

@@ -52,6 +52,9 @@ from dpgen2.utils.step_config import (
     init_executor,
 )
 from dpgen2.utils.step_config import normalize as normalize_step_dict
+from dpgen2.utils.step_config import (
+    without_slice_options,
+)
 
 
 class PrepRunDPTrain(Steps):
@@ -180,7 +183,7 @@ def _prep_run_dp_train(
         artifacts={},
         key=step_keys["prep-train"],
         executor=prep_executor,
-        **prep_config,
+        **without_slice_options(prep_config),
     )
     train_steps.add(prep_train)
 
