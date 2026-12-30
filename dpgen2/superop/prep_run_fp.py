@@ -44,6 +44,9 @@ from dpgen2.utils.step_config import (
     init_executor,
 )
 from dpgen2.utils.step_config import normalize as normalize_step_dict
+from dpgen2.utils.step_config import (
+    without_slice_options,
+)
 
 
 class PrepRunFp(Steps):
@@ -159,7 +162,7 @@ def _prep_run_fp(
         },
         key=step_keys["prep-fp"],
         executor=prep_executor,
-        **prep_config,
+        **without_slice_options(prep_config),
     )
     prep_run_steps.add(prep_fp)
 

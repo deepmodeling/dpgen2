@@ -139,6 +139,15 @@ def normalize(data):
     return data
 
 
+def without_slice_options(step_config):
+    """Keep the options applicable to a step that does not fan out."""
+    config = step_config.copy()
+    config.pop("template_slice_config", None)
+    config.pop("continue_on_num_success", None)
+    config.pop("continue_on_success_ratio", None)
+    return config
+
+
 def gen_doc(*, make_anchor=True, make_link=True, **kwargs):
     if make_link:
         make_anchor = True
